@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR Hub remote layout preview</title>
+<meta name="description" content="Check and draw an IR Hub remote layout (irhub-remote v1) before you add it to your hub.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8; --surface: #fff; --border: #d9dde4; --text: #1b1f27; --muted: #5d6675;
+    --accent: #e5294b; --ok: #1f9d63; --warn: #b77400; --danger: #d4402b; --focus: #2f7de1;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b0e13; --surface: #12161d; --border: #252c38; --text: #e7ecf3; --muted: #8a94a6;
+            --accent: #ff3b5c; --ok: #2fd08a; --warn: #ffb547; --danger: #ff6b57; --focus: #5aa9ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); }
+  header { padding: 20px 24px 0; }
+  h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  a { color: var(--focus); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 420px); gap: 20px; padding: 20px 24px 40px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  textarea { width: 100%; min-height: 340px; margin: 12px 0; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+             background: var(--bg); color: var(--text); font: 12.5px/1.45 var(--mono); resize: vertical; }
+  button, select, label.file { font: 600 13px var(--font); padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px;
+                               background: var(--bg); color: var(--text); cursor: pointer; }
+  label.file input { display: none; }
+  .summary { margin: 0 0 8px; font-weight: 600; }
+  .summary.is-bad { color: var(--danger); }
+  .summary.is-good { color: var(--ok); }
+  ul.problems { margin: 0 0 12px; padding-left: 18px; }
+  ul.problems li { margin: 3px 0; }
+  ul.problems code { color: var(--muted); font-size: 12px; }
+  .warn li::marker { color: var(--warn); }
+  .err li::marker { color: var(--danger); }
+  h2 { font-size: 14px; margin: 14px 0 6px; }
+  #fixup { min-height: 120px; }
+  #stage { display: flex; justify-content: center; }
+  #stage svg { width: 100%; max-width: 380px; height: auto; max-height: 82vh; }
+  #picked { min-height: 1.5em; color: var(--muted); text-align: center; margin: 8px 0 0; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } #stage svg { max-height: 70vh; } }
+
+  /* the drawing: the same rules as the hub's style.css */
+  .remote-svg { display: block; font-family: var(--font); user-select: none; }
+  .remote-svg .rk-frame { fill: none; stroke-width: 1.5; }
+  .remote-svg .rk-text { font-weight: 600; dominant-baseline: central; text-anchor: middle; pointer-events: none; }
+  .remote-svg .rk-label { font-weight: 500; paint-order: stroke; stroke-width: 3px; stroke-linejoin: round; }
+  .remote-svg .rk-icon { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .remote-svg .rk-icon .fillc { fill: currentColor; stroke: none; }
+  .remote-svg .rk-halo { fill: none; stroke: transparent; stroke-width: 10; }
+  .remote-svg .rk-ring { fill: none; stroke: transparent; stroke-width: 3; pointer-events: none; }
+  .remote-svg[role="group"] .rk { cursor: pointer; outline: none; }
+  .remote-svg[role="group"] .rk:hover .rk-shape { filter: brightness(1.18); }
+  .remote-svg .rk:focus-visible .rk-ring { stroke: var(--focus); }
+  .remote-svg .rk[data-state="target"] .rk-ring { stroke: var(--accent); }
+  .remote-svg .rk-tick { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Remote layout preview</h1>
+  <p>Paste the JSON your AI made from a photo of your remote. It is checked and drawn here exactly as the IR Hub will.
+    The rules: <a href="remote-layout.md">remote-layout.md</a>.</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="h-in">
+    <h2 id="h-in" style="margin-top:0">Layout</h2>
+    <div class="row">
+      <label class="file">Open a file…<input type="file" id="file" accept=".json,application/json"></label>
+      <select id="example" aria-label="Load an example">
+        <option value="">Load an example…</option>
+        <option>fire_tv</option><option>lg_magic</option><option>sony_av</option><option>aircon</option><option>tangent</option>
+      </select>
+      <select id="look" aria-label="Colours">
+        <option value="photo">As photographed</option>
+        <option value="hub">Hub colours</option>
+      </select>
+    </div>
+    <textarea id="src" spellcheck="false" aria-label="Layout JSON" placeholder='{"format": "irhub-remote", "version": 1, …}'></textarea>
+    <p class="summary" id="summary" role="status"></p>
+    <div id="problems"></div>
+    <div id="fix" hidden>
+      <h2>Send this to your AI, in the same chat</h2>
+      <textarea id="fixup" readonly aria-label="Fix-up message"></textarea>
+      <button type="button" id="copy">Copy the message</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="Drawing">
+    <div id="stage"></div>
+    <p id="picked" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  let R = null;
+  let timer = 0;
+
+  function el(tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+
+  function problemList(list, cls) {
+    const ul = el('ul', null, 'problems ' + cls);
+    for (const p of list) {
+      const li = el('li');
+      if (p.path) { li.append(el('code', p.path), ' '); }
+      li.append(p.message);
+      ul.append(li);
+    }
+    return ul;
+  }
+
+  function check() {
+    const text = $('src').value;
+    const summary = $('summary');
+    const problems = $('problems');
+    const stage = $('stage');
+    problems.replaceChildren();
+    $('fix').hidden = true;
+    $('picked').textContent = '';
+    if (!text.trim()) { summary.textContent = ''; summary.className = 'summary'; stage.replaceChildren(); return; }
+    const parsed = R.parse(text);
+    const result = parsed.errors.length ? { errors: parsed.errors, warnings: [], keys: [] } : R.validate(parsed.doc);
+    const bytes = new TextEncoder().encode(JSON.stringify(parsed.doc || null)).length;
+    if (result.errors.length) {
+      summary.textContent = `${result.errors.length} problem${result.errors.length === 1 ? '' : 's'}: the hub would refuse this layout.`;
+      summary.className = 'summary is-bad';
+      problems.append(problemList(result.errors, 'err'));
+      $('fixup').value = R.fixupMessage(result);
+      $('fix').hidden = false;
+    } else {
+      summary.textContent = `Looks good: ${result.keys.length} button${result.keys.length === 1 ? '' : 's'}, ${bytes} bytes when stored.`;
+      summary.className = 'summary is-good';
+    }
+    if (result.warnings.length) {
+      problems.append(el('h2', 'Worth a look'), problemList(result.warnings, 'warn'));
+    }
+    if (parsed.doc && parsed.doc.notes && parsed.doc.notes.length) {
+      problems.append(el('h2', 'Notes from your AI'), problemList(parsed.doc.notes.map((n) => ({ message: String(n) })), 'note'));
+    }
+    if (result.errors.length) { stage.replaceChildren(); return; }
+    const svg = R.render(parsed.doc, { look: $('look').value, interactive: true, title: parsed.doc.name });
+    const keys = new Map(result.keys.map((k) => [k.id, k]));
+    const pick = (g) => {
+      for (const n of svg.querySelectorAll('[data-state="target"]')) n.removeAttribute('data-state');
+      R.setKeyState(svg, g.getAttribute('data-key'), 'target');
+      const k = keys.get(g.getAttribute('data-key'));
+      $('picked').textContent = k ? `${k.label} · id "${k.id}"` : '';
+    };
+    svg.addEventListener('click', (e) => { const g = e.target.closest('.rk'); if (g) pick(g); });
+    svg.addEventListener('keydown', (e) => {
+      const g = e.target.closest('.rk');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g); }
+    });
+    stage.replaceChildren(svg);
+  }
+
+  const later = () => { clearTimeout(timer); timer = setTimeout(check, 250); };
+
+  function load(src, next) {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = next;
+    s.onerror = () => {
+      if (src === 'remote.js') load('../../hub/irhub/static/remote.js', next);
+      else $('summary').textContent = 'remote.js is missing, so layouts can’t be checked here.';
+    };
+    document.head.append(s);
+  }
+
+  load('remote.js', async () => {
+    R = window.IRRemote;
+    try {
+      const res = await fetch('remote-layout.registry.json', { cache: 'no-cache' });
+      R.setRegistry(await res.json());
+    } catch (e) {
+      $('summary').textContent = 'remote-layout.registry.json is missing, so layouts can’t be checked here.';
+      return;
+    }
+    $('src').addEventListener('input', later);
+    $('look').addEventListener('change', check);
+    $('file').addEventListener('change', async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) { $('src').value = await f.text(); check(); }
+      e.target.value = '';
+    });
+    $('example').addEventListener('change', async (e) => {
+      if (!e.target.value) return;
+      try {
+        const res = await fetch(`examples/${e.target.value}.json`, { cache: 'no-cache' });
+        $('src').value = await res.text();
+        check();
+      } catch (err) { $('summary').textContent = 'Couldn’t load the example.'; }
+      e.target.value = '';
+    });
+    $('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('fixup').value); $('copy').textContent = 'Copied'; }
+      catch (err) { $('fixup').select(); }
+      setTimeout(() => { $('copy').textContent = 'Copy the message'; }, 1500);
+    });
+    check();
+  });
+})();
+</script>
+</body>
+</html>

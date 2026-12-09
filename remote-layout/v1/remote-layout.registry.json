@@ -1,0 +1,499 @@
+{
+ "format": "irhub-remote-registry",
+ "version": 1,
+ "categories": {
+  "tv": "TV",
+  "projector": "Projector",
+  "audio": "Audio & AV receiver",
+  "media": "Media player",
+  "settop": "Set-top box",
+  "ac": "Air conditioner",
+  "fan": "Fan & air purifier",
+  "heater": "Heater & fireplace",
+  "light": "Light",
+  "camera": "Camera",
+  "other": "Other"
+ },
+ "shapes": [
+  "circle",
+  "ellipse",
+  "rect",
+  "rounded",
+  "pill"
+ ],
+ "controls": {
+  "key": {
+   "slots": []
+  },
+  "grid": {
+   "list": "keys"
+  },
+  "strip": {
+   "list": "keys"
+  },
+  "rocker": {
+   "slots": [
+    "top",
+    "bottom"
+   ]
+  },
+  "dpad": {
+   "slots": [
+    "up",
+    "right",
+    "down",
+    "left",
+    "center"
+   ]
+  },
+  "wheel": {
+   "slots": [
+    "up",
+    "right",
+    "down",
+    "left",
+    "center"
+   ]
+  },
+  "diamond": {
+   "slots": [
+    "up",
+    "right",
+    "down",
+    "left",
+    "center",
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+   ]
+  }
+ },
+ "icons": {
+  "power": "power symbol: a circle broken at the top, with a short vertical bar",
+  "plus": "plus sign",
+  "minus": "minus sign",
+  "up": "chevron pointing up",
+  "down": "chevron pointing down",
+  "left": "chevron pointing left",
+  "right": "chevron pointing right",
+  "ok": "ring with a dot in the middle (OK / select)",
+  "home": "house",
+  "back": "curved arrow turning back to the left",
+  "settings": "two sliders (settings / gear key)",
+  "mute": "speaker with a cross",
+  "volume": "speaker with sound waves",
+  "play": "triangle pointing right",
+  "pause": "two vertical bars",
+  "play_pause": "triangle and two bars",
+  "stop": "filled square",
+  "prev": "bar and triangle pointing left (skip back)",
+  "next": "triangle pointing right and bar (skip forward)",
+  "rewind": "two triangles pointing left",
+  "ffwd": "two triangles pointing right",
+  "record": "filled dot",
+  "eject": "triangle over a bar",
+  "mic": "microphone (voice key)",
+  "input": "box with an arrow going in (source / input)",
+  "list": "bulleted list",
+  "more": "three dots in a row",
+  "menu": "three horizontal lines",
+  "info": "letter i in a circle",
+  "guide": "grid of four squares (guide / apps)",
+  "exit": "cross (X)",
+  "subtitles": "box with text lines (subtitles / CC)",
+  "snow": "snowflake (cool)",
+  "sun": "sun (heat / brightness)",
+  "drop": "water drop (dry)",
+  "fan": "fan blades",
+  "clock": "clock face (timer)",
+  "moon": "crescent moon (sleep)",
+  "bluetooth": "Bluetooth rune",
+  "tv": "TV screen on a stand",
+  "light": "light bulb",
+  "star": "star (favourite)"
+ },
+ "functions": {
+  "power": {
+   "label": "Power",
+   "aliases": [
+    "power_toggle"
+   ]
+  },
+  "power_on": {
+   "label": "On"
+  },
+  "power_off": {
+   "label": "Off"
+  },
+  "vol_up": {
+   "label": "Volume up",
+   "aliases": [
+    "volume_up",
+    "vol_plus"
+   ]
+  },
+  "vol_down": {
+   "label": "Volume down",
+   "aliases": [
+    "volume_down",
+    "vol_minus"
+   ]
+  },
+  "mute": {
+   "label": "Mute"
+  },
+  "ch_up": {
+   "label": "Channel up",
+   "aliases": [
+    "channel_up"
+   ]
+  },
+  "ch_down": {
+   "label": "Channel down",
+   "aliases": [
+    "channel_down"
+   ]
+  },
+  "input": {
+   "label": "Input",
+   "aliases": [
+    "source"
+   ]
+  },
+  "home": {
+   "label": "Home"
+  },
+  "menu": {
+   "label": "Menu"
+  },
+  "back": {
+   "label": "Back"
+  },
+  "exit": {
+   "label": "Exit"
+  },
+  "info": {
+   "label": "Info",
+   "aliases": [
+    "information"
+   ]
+  },
+  "guide": {
+   "label": "Guide",
+   "aliases": [
+    "epg"
+   ]
+  },
+  "up": {
+   "label": "Up",
+   "aliases": [
+    "nav_up"
+   ]
+  },
+  "down": {
+   "label": "Down",
+   "aliases": [
+    "nav_down"
+   ]
+  },
+  "left": {
+   "label": "Left",
+   "aliases": [
+    "nav_left"
+   ]
+  },
+  "right": {
+   "label": "Right",
+   "aliases": [
+    "nav_right"
+   ]
+  },
+  "ok": {
+   "label": "OK",
+   "aliases": [
+    "enter",
+    "select"
+   ]
+  },
+  "play_pause": {
+   "label": "Play/pause",
+   "aliases": [
+    "playpause"
+   ]
+  },
+  "play": {
+   "label": "Play"
+  },
+  "pause": {
+   "label": "Pause"
+  },
+  "stop": {
+   "label": "Stop"
+  },
+  "prev": {
+   "label": "Previous",
+   "aliases": [
+    "previous",
+    "skip_back"
+   ]
+  },
+  "next": {
+   "label": "Next",
+   "aliases": [
+    "skip_forward"
+   ]
+  },
+  "rewind": {
+   "label": "Rewind",
+   "aliases": [
+    "rew"
+   ]
+  },
+  "ffwd": {
+   "label": "Fast forward",
+   "aliases": [
+    "fast_forward"
+   ]
+  },
+  "record": {
+   "label": "Record"
+  },
+  "eject": {
+   "label": "Eject"
+  },
+  "cool_hi": {
+   "label": "Cool (high)"
+  },
+  "cool_lo": {
+   "label": "Cool (low)"
+  },
+  "cool": {
+   "label": "Cool"
+  },
+  "heat_hi": {
+   "label": "Heat (high)"
+  },
+  "heat_lo": {
+   "label": "Heat (low)"
+  },
+  "heat": {
+   "label": "Heat"
+  },
+  "dry": {
+   "label": "Dry"
+  },
+  "fan_only": {
+   "label": "Fan only"
+  },
+  "auto": {
+   "label": "Auto"
+  },
+  "temp_up": {
+   "label": "Warmer",
+   "aliases": [
+    "temperature_up"
+   ]
+  },
+  "temp_down": {
+   "label": "Cooler",
+   "aliases": [
+    "temperature_down"
+   ]
+  },
+  "mode": {
+   "label": "Mode"
+  },
+  "speed_up": {
+   "label": "Faster"
+  },
+  "speed_down": {
+   "label": "Slower"
+  },
+  "speed": {
+   "label": "Speed",
+   "aliases": [
+    "fan_mode",
+    "fan_speed"
+   ]
+  },
+  "swing": {
+   "label": "Swing"
+  },
+  "timer": {
+   "label": "Timer"
+  },
+  "sleep": {
+   "label": "Sleep"
+  },
+  "brightness_up": {
+   "label": "Brighter"
+  },
+  "brightness_down": {
+   "label": "Dimmer"
+  },
+  "white": {
+   "label": "White"
+  },
+  "red": {
+   "label": "Red"
+  },
+  "green": {
+   "label": "Green"
+  },
+  "blue": {
+   "label": "Blue"
+  },
+  "yellow": {
+   "label": "Yellow"
+  },
+  "num_0": {
+   "label": "0",
+   "aliases": [
+    "digit_0",
+    "number_0"
+   ]
+  },
+  "num_1": {
+   "label": "1",
+   "aliases": [
+    "digit_1",
+    "number_1"
+   ]
+  },
+  "num_2": {
+   "label": "2",
+   "aliases": [
+    "digit_2",
+    "number_2"
+   ]
+  },
+  "num_3": {
+   "label": "3",
+   "aliases": [
+    "digit_3",
+    "number_3"
+   ]
+  },
+  "num_4": {
+   "label": "4",
+   "aliases": [
+    "digit_4",
+    "number_4"
+   ]
+  },
+  "num_5": {
+   "label": "5",
+   "aliases": [
+    "digit_5",
+    "number_5"
+   ]
+  },
+  "num_6": {
+   "label": "6",
+   "aliases": [
+    "digit_6",
+    "number_6"
+   ]
+  },
+  "num_7": {
+   "label": "7",
+   "aliases": [
+    "digit_7",
+    "number_7"
+   ]
+  },
+  "num_8": {
+   "label": "8",
+   "aliases": [
+    "digit_8",
+    "number_8"
+   ]
+  },
+  "num_9": {
+   "label": "9",
+   "aliases": [
+    "digit_9",
+    "number_9"
+   ]
+  },
+  "settings": {
+   "label": "Settings"
+  },
+  "voice": {
+   "label": "Voice"
+  },
+  "subtitles": {
+   "label": "Subtitles"
+  },
+  "audio": {
+   "label": "Audio track"
+  },
+  "options": {
+   "label": "Options"
+  },
+  "display": {
+   "label": "Display"
+  },
+  "list": {
+   "label": "List"
+  },
+  "apps": {
+   "label": "Apps"
+  },
+  "favorite": {
+   "label": "Favourite"
+  },
+  "tools": {
+   "label": "Tools"
+  },
+  "speed_low": {
+   "label": "Low speed",
+   "aliases": [
+    "fan_low"
+   ]
+  },
+  "speed_high": {
+   "label": "High speed",
+   "aliases": [
+    "fan_high"
+   ]
+  },
+  "aspect": {
+   "label": "Aspect ratio"
+  },
+  "picture": {
+   "label": "Picture mode"
+  },
+  "sound": {
+   "label": "Sound mode"
+  },
+  "text": {
+   "label": "Teletext"
+  },
+  "bluetooth": {
+   "label": "Bluetooth"
+  },
+  "repeat": {
+   "label": "Repeat"
+  },
+  "shuffle": {
+   "label": "Shuffle"
+  },
+  "random": {
+   "label": "Random"
+  },
+  "top_menu": {
+   "label": "Top menu"
+  },
+  "popup_menu": {
+   "label": "Pop-up menu"
+  },
+  "light_on": {
+   "label": "Light on"
+  },
+  "light_off": {
+   "label": "Light off"
+  }
+ }
+}

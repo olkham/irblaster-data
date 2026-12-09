@@ -1,0 +1,18 @@
+{
+  "format": "irhub-remote",
+  "version": 1,
+  "name": "Air conditioner",
+  "category": "ac",
+  "size": [400, 1248],
+  "theme": "light",
+  "body": {"radius": 34, "fill": "#F8F6EF"},
+  "controls": [
+    {"id": "power", "icon": "power", "x": 98, "y": 267, "w": 88, "h": 88, "shape": "circle", "ink": "#D34B39"},
+    {"id": "cool", "icon": "snow", "x": 320, "y": 267, "w": 88, "h": 88, "shape": "circle"},
+    {"type": "dpad", "x": 212, "y": 479, "outer": 310, "inner": 148, "up": {"id": "temp_up", "icon": "plus"}, "right": {"id": "speed", "icon": "fan"}, "down": {"id": "temp_down", "icon": "minus"}, "left": {"id": "dry", "icon": "drop"}, "center": {"id": "unknown_1"}},
+    {"id": "speed_low", "icon": "fan", "text": "LOW", "x": 102, "y": 692, "w": 88, "h": 88, "shape": "circle"},
+    {"id": "speed_high", "icon": "fan", "text": "HIGH", "x": 326, "y": 690, "w": 88, "h": 88, "shape": "circle"},
+    {"type": "strip", "x": 215, "y": 805, "w": 314, "h": 74, "keys": [{"id": "timer", "icon": "clock"}, {"id": "units", "text": "°C/°F"}, {"id": "sleep", "icon": "moon"}]}
+  ],
+  "notes": ["Geometry inferred from photograph; exact model and command codes unverified.", "Centre function unknown; bottom cropped."]
+}

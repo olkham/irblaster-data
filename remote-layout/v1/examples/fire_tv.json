@@ -1,0 +1,18 @@
+{
+  "format": "irhub-remote",
+  "version": 1,
+  "name": "Amazon Fire TV style remote",
+  "category": "media",
+  "size": [400, 1510],
+  "theme": "dark",
+  "body": {"radius": 75, "fill": "#242424"},
+  "controls": [
+    {"id": "power", "icon": "power", "x": 80, "y": 87, "w": 65, "h": 65, "shape": "circle"},
+    {"id": "voice", "icon": "mic", "x": 200, "y": 181, "w": 88, "h": 88, "shape": "circle"},
+    {"type": "dpad", "x": 200, "y": 425, "outer": 326, "inner": 198, "up": {"id": "up"}, "right": {"id": "right"}, "down": {"id": "down"}, "left": {"id": "left"}, "center": {"id": "ok"}, "fill": "#171717"},
+    {"type": "grid", "x": 80, "y": 666, "dx": 120, "dy": 120, "w": 88, "h": 88, "columns": 3, "shape": "circle", "keys": [{"id": "back", "icon": "back"}, {"id": "home", "icon": "home"}, {"id": "menu", "icon": "list"}, {"id": "rewind", "icon": "rewind"}, {"id": "play_pause", "icon": "play_pause"}, {"id": "ffwd", "icon": "ffwd"}]},
+    {"type": "rocker", "x": 200, "y": 963, "w": 88, "h": 202, "top": {"id": "vol_up", "icon": "plus"}, "bottom": {"id": "vol_down", "icon": "minus"}},
+    {"id": "mute", "icon": "mute", "x": 200, "y": 1138, "w": 88, "h": 88, "shape": "circle"}
+  ],
+  "notes": ["Exact model unknown; Fire TV style inferred from layout and logo. Navigation ring is unmarked. Voice and navigation may require Bluetooth rather than IR. Body curvature approximated by rounded rectangle."]
+}

@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://olkham.github.io/irblaster-data/remote-layout/v1/remote-layout.schema.json",
+  "title": "IR Hub remote layout, version 1",
+  "description": "Structure, types and ranges of an irhub-remote v1 layout. The hub also checks what a schema cannot: keys inside the body, no overlaps, unique ids, function-id aliases, the 12 KB size limit and the 128-key limit. The rules in words: remote-layout.md. The icon, category and shape lists are generated from remote-layout.registry.json.",
+  "type": "object",
+  "required": ["format", "version", "name", "category", "size", "body", "controls"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "irhub-remote"},
+    "version": {"const": 1},
+    "name": {"$ref": "#/$defs/line48", "minLength": 1, "pattern": "\\S"},
+    "brand": {"$ref": "#/$defs/line48"},
+    "model": {"$ref": "#/$defs/line48"},
+    "category": {"$ref": "#/$defs/category"},
+    "size": {
+      "type": "array",
+      "prefixItems": [{"const": 400}, {"type": "integer", "minimum": 200, "maximum": 2400}],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "theme": {"enum": ["light", "dark"]},
+    "body": {
+      "type": "object",
+      "required": ["radius", "fill"],
+      "additionalProperties": false,
+      "properties": {"radius": {"type": "integer", "minimum": 0, "maximum": 200}, "fill": {"$ref": "#/$defs/color"}}
+    },
+    "controls": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/control"}},
+    "labels": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": ["x", "y", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "x": {"$ref": "#/$defs/x"},
+          "y": {"$ref": "#/$defs/y"},
+          "text": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[^\\u0000-\\u001f\\u007f]*\\S[^\\u0000-\\u001f\\u007f]*$"},
+          "size": {"type": "integer", "minimum": 6, "maximum": 80},
+          "color": {"$ref": "#/$defs/color"}
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["x", "y", "w", "h"],
+        "additionalProperties": false,
+        "properties": {
+          "x": {"$ref": "#/$defs/x"},
+          "y": {"$ref": "#/$defs/y"},
+          "w": {"type": "integer", "minimum": 0, "maximum": 400},
+          "h": {"type": "integer", "minimum": 0, "maximum": 2400},
+          "radius": {"$ref": "#/$defs/radius"},
+          "color": {"$ref": "#/$defs/color"}
+        }
+      }
+    },
+    "notes": {"type": "array", "maxItems": 16, "items": {"type": "string", "maxLength": 300}}
+  },
+  "$defs": {
+    "line48": {"type": "string", "maxLength": 48, "pattern": "^[^\\u0000-\\u001f\\u007f]*$"},
+    "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "x": {"type": "integer", "minimum": 0, "maximum": 400},
+    "y": {"type": "integer", "minimum": 0, "maximum": 2400},
+    "w": {"type": "integer", "minimum": 4, "maximum": 400},
+    "h": {"type": "integer", "minimum": 4, "maximum": 2400},
+    "radius": {"type": "integer", "minimum": 0, "maximum": 200},
+    "font": {"type": "integer", "minimum": 6, "maximum": 60},
+    "category": {"enum": ["tv", "projector", "audio", "media", "settop", "ac", "fan", "heater", "light", "camera", "other"]},
+    "shape": {"enum": ["circle", "ellipse", "rect", "rounded", "pill"]},
+    "icon": {"enum": ["power", "plus", "minus", "up", "down", "left", "right", "ok", "home", "back", "settings", "mute", "volume", "play", "pause", "play_pause", "stop", "prev", "next", "rewind", "ffwd", "record", "eject", "mic", "input", "list", "more", "menu", "info", "guide", "exit", "subtitles", "snow", "sun", "drop", "fan", "clock", "moon", "bluetooth", "tv", "light", "star"]},
+    "id": {
+      "description": "A function id from the registry where one fits (never one of its aliases), else a short descriptive id; unknown_1, unknown_2… when unsure.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "key": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "icon": {"$ref": "#/$defs/icon"},
+        "text": {"type": "string", "maxLength": 24, "pattern": "^[^\\u0000-\\u001f\\u007f]*(\\n[^\\u0000-\\u001f\\u007f]*)?$"},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"}
+      }
+    },
+    "control": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "type": {"enum": ["key", "grid", "strip", "rocker", "dpad", "wheel", "diamond"]}
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [{"not": {"required": ["type"]}}, {"properties": {"type": {"const": "key"}}}]
+          },
+          "then": {"$ref": "#/$defs/plain_key"}
+        },
+        {
+          "if": {"properties": {"type": {"const": "grid"}}, "required": ["type"]},
+          "then": {"$ref": "#/$defs/grid"}
+        },
+        {
+          "if": {"properties": {"type": {"const": "strip"}}, "required": ["type"]},
+          "then": {"$ref": "#/$defs/strip"}
+        },
+        {
+          "if": {"properties": {"type": {"const": "rocker"}}, "required": ["type"]},
+          "then": {"$ref": "#/$defs/rocker"}
+        },
+        {
+          "if": {"properties": {"type": {"enum": ["dpad", "wheel"]}}, "required": ["type"]},
+          "then": {"$ref": "#/$defs/ring"}
+        },
+        {
+          "if": {"properties": {"type": {"const": "diamond"}}, "required": ["type"]},
+          "then": {"$ref": "#/$defs/diamond"}
+        }
+      ]
+    },
+    "plain_key": {
+      "type": "object",
+      "required": ["id", "x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "key"},
+        "id": {"$ref": "#/$defs/id"},
+        "icon": {"$ref": "#/$defs/icon"},
+        "text": {"$ref": "#/$defs/key/properties/text"},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"},
+        "x": {"$ref": "#/$defs/x"},
+        "y": {"$ref": "#/$defs/y"},
+        "w": {"$ref": "#/$defs/w"},
+        "h": {"$ref": "#/$defs/h"},
+        "shape": {"$ref": "#/$defs/shape"},
+        "radius": {"$ref": "#/$defs/radius"}
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["x", "y", "dx", "dy", "w", "h", "columns", "keys"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "grid"},
+        "x": {"$ref": "#/$defs/x"},
+        "y": {"$ref": "#/$defs/y"},
+        "dx": {"type": "integer", "minimum": 0, "maximum": 400},
+        "dy": {"type": "integer", "minimum": 0, "maximum": 2400},
+        "w": {"$ref": "#/$defs/w"},
+        "h": {"$ref": "#/$defs/h"},
+        "columns": {"type": "integer", "minimum": 1, "maximum": 12},
+        "shape": {"$ref": "#/$defs/shape"},
+        "radius": {"$ref": "#/$defs/radius"},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"},
+        "keys": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/key"}}
+      }
+    },
+    "strip": {
+      "type": "object",
+      "required": ["x", "y", "w", "h", "keys"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "strip"},
+        "x": {"$ref": "#/$defs/x"},
+        "y": {"$ref": "#/$defs/y"},
+        "w": {"$ref": "#/$defs/w"},
+        "h": {"$ref": "#/$defs/h"},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"},
+        "keys": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/key"}}
+      }
+    },
+    "rocker": {
+      "type": "object",
+      "required": ["x", "y", "w", "h", "top", "bottom"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "rocker"},
+        "x": {"$ref": "#/$defs/x"},
+        "y": {"$ref": "#/$defs/y"},
+        "w": {"$ref": "#/$defs/w"},
+        "h": {"$ref": "#/$defs/h"},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"},
+        "top": {"$ref": "#/$defs/key"},
+        "bottom": {"$ref": "#/$defs/key"}
+      }
+    },
+    "ring": {
+      "description": "dpad (four separate arrow keys) or wheel (one smooth ring pressed on four sides). inner must be more than 20 less than outer.",
+      "type": "object",
+      "required": ["type", "x", "y", "outer", "inner"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["dpad", "wheel"]},
+        "x": {"$ref": "#/$defs/x"},
+        "y": {"$ref": "#/$defs/y"},
+        "outer": {"type": "integer", "minimum": 40, "maximum": 400},
+        "inner": {"type": "integer", "minimum": 16, "maximum": 400},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"},
+        "up": {"$ref": "#/$defs/key"},
+        "right": {"$ref": "#/$defs/key"},
+        "down": {"$ref": "#/$defs/key"},
+        "left": {"$ref": "#/$defs/key"},
+        "center": {"$ref": "#/$defs/key"}
+      },
+      "anyOf": [{"required": ["up"]}, {"required": ["right"]}, {"required": ["down"]}, {"required": ["left"]}, {"required": ["center"]}]
+    },
+    "diamond": {
+      "description": "center_w and center_h must be less than half of w and h.",
+      "type": "object",
+      "required": ["type", "x", "y", "w", "h", "center_w", "center_h"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"const": "diamond"},
+        "x": {"$ref": "#/$defs/x"},
+        "y": {"$ref": "#/$defs/y"},
+        "w": {"$ref": "#/$defs/w"},
+        "h": {"$ref": "#/$defs/h"},
+        "center_w": {"type": "integer", "minimum": 8, "maximum": 400},
+        "center_h": {"type": "integer", "minimum": 8, "maximum": 2400},
+        "fill": {"$ref": "#/$defs/color"},
+        "ink": {"$ref": "#/$defs/color"},
+        "font": {"$ref": "#/$defs/font"},
+        "up": {"$ref": "#/$defs/key"},
+        "right": {"$ref": "#/$defs/key"},
+        "down": {"$ref": "#/$defs/key"},
+        "left": {"$ref": "#/$defs/key"},
+        "center": {"$ref": "#/$defs/key"},
+        "top_left": {"$ref": "#/$defs/key"},
+        "top_right": {"$ref": "#/$defs/key"},
+        "bottom_right": {"$ref": "#/$defs/key"},
+        "bottom_left": {"$ref": "#/$defs/key"}
+      },
+      "anyOf": [
+        {"required": ["up"]},
+        {"required": ["right"]},
+        {"required": ["down"]},
+        {"required": ["left"]},
+        {"required": ["center"]},
+        {"required": ["top_left"]},
+        {"required": ["top_right"]},
+        {"required": ["bottom_right"]},
+        {"required": ["bottom_left"]}
+      ]
+    }
+  }
+}

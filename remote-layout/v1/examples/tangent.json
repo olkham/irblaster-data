@@ -1,0 +1,28 @@
+{
+  "format": "irhub-remote",
+  "version": 1,
+  "name": "Tangent audio remote",
+  "category": "audio",
+  "size": [400, 1540],
+  "theme": "dark",
+  "body": {"radius": 85, "fill": "#292929"},
+  "controls": [
+    {"id": "power_off", "icon": "power", "x": 80, "y": 128, "w": 88, "h": 88, "shape": "circle", "ink": "#D64D55"},
+    {"id": "eject", "text": "⏏", "x": 312, "y": 128, "w": 88, "h": 88, "shape": "circle"},
+    {"type": "dpad", "x": 200, "y": 333, "outer": 330, "inner": 150, "up": {"id": "vol_up", "text": "VOL+"}, "right": {"id": "right", "icon": "right"}, "down": {"id": "vol_down", "text": "VOL−"}, "left": {"id": "left", "icon": "left"}, "center": {"id": "ok", "text": "ENTER\nEQ RESET"}, "font": 19},
+    {"type": "grid", "x": 82, "y": 576, "dx": 120, "dy": 120, "w": 90, "h": 90, "columns": 3, "shape": "circle", "keys": [{"id": "bluetooth", "text": "BT"}, {"id": "dab", "text": "DAB"}, {"id": "fm", "text": "FM"}]},
+    {"type": "strip", "x": 200, "y": 712, "w": 330, "h": 90, "keys": [{"id": "cd_optical", "text": "CD\nOPTICAL"}, {"id": "tuner_line_in", "text": "TUNER\nLINE IN"}], "font": 19},
+    {"type": "grid", "x": 82, "y": 850, "dx": 120, "dy": 117, "w": 90, "h": 90, "columns": 3, "shape": "circle", "keys": [{"id": "aux", "text": "AUX"}, {"id": "play_pause", "icon": "play_pause"}, {"id": "info_menu", "text": "INFO\nMENU"}, {"id": "prev", "icon": "prev"}, {"id": "stop", "icon": "stop"}, {"id": "next", "icon": "next"}]},
+    {"type": "grid", "x": 82, "y": 1085, "dx": 120, "dy": 117, "w": 90, "h": 90, "columns": 3, "shape": "circle", "keys": [{"id": "num_1", "text": "1"}, {"id": "num_2", "text": "2"}, {"id": "num_3", "text": "3"}, {"id": "num_4", "text": "4"}, {"id": "num_5", "text": "5"}, {"id": "num_6", "text": "6"}]}
+  ],
+  "labels": [
+    {"x": 80, "y": 65, "text": "OFF", "size": 19, "color": "#DDDDDD"},
+    {"x": 202, "y": 909, "text": "TREBLE +", "size": 15, "color": "#DDDDDD"},
+    {"x": 82, "y": 1026, "text": "TREBLE −", "size": 15, "color": "#DDDDDD"},
+    {"x": 202, "y": 1026, "text": "BASS +", "size": 15, "color": "#DDDDDD"},
+    {"x": 322, "y": 1026, "text": "BASS −", "size": 15, "color": "#DDDDDD"},
+    {"x": 200, "y": 1410, "text": "tangent", "size": 46, "color": "#CCCCCC"},
+    {"x": 250, "y": 1440, "text": "DANMARK", "size": 14, "color": "#CCCCCC"}
+  ],
+  "notes": ["Exact model unknown. Eject inferred from symbol. Dual legends may be device-dependent; activation method unknown. Two-ended source strip inferred from photo. Secondary EQ labels are not separate controls."]
+}
