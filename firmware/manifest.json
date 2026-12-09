@@ -2,17 +2,17 @@
   "schema": 1,
   "nodes": {
     "esp32": {
-      "version": "26.12.09.1619",
-      "file": "irblaster-esp32-26.12.09.1619.bin",
-      "size": 1491272,
-      "sha256": "d78bae5bed1852c455e9f292d4f9cd0bde799071dc1260635521eae3bb54d3b1",
+      "version": "26.12.09.2036",
+      "file": "irblaster-esp32-26.12.09.2036.bin",
+      "size": 1495864,
+      "sha256": "8a4900cd4b60ff3622bfaf50f2e63bcb61775401395b32ae6afd0b3915b58b43",
       "signed": true
     },
     "esp32c3": {
-      "version": "26.12.09.1619",
-      "file": "irblaster-esp32c3-26.12.09.1619.bin",
-      "size": 1650488,
-      "sha256": "e169fdcba2414ab52cf9297f58a25347f8ac2ca074d3e0cb805f96a1e245dc6c",
+      "version": "26.12.09.2036",
+      "file": "irblaster-esp32c3-26.12.09.2036.bin",
+      "size": 1655000,
+      "sha256": "e81791c1f6af17edb2d49ff0320fdd5b296dbba8a3c4a77156b10121ce366fdd",
       "signed": true
     }
   },
