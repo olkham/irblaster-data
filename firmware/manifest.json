@@ -25,10 +25,10 @@
       "signed": true
     },
     "esp32s3": {
-      "version": "26.12.09.1246",
-      "file": "irblaster-hub-esp32s3-26.12.09.1246.bin",
-      "size": 1505736,
-      "sha256": "ecce9ee376566aea9026680911b71526434e7420d2bec1e1c8dd740d2d450b5c",
+      "version": "26.12.09.1619",
+      "file": "irblaster-hub-esp32s3-26.12.09.1619.bin",
+      "size": 1571736,
+      "sha256": "8f801b44a533c7a3412eae9c1e738391138cb665031c3813467377096923ab99",
       "signed": true
     }
   }
